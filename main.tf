@@ -10,7 +10,9 @@ resource "cloudflare_worker_version" "worker_versions" {
   compatibility_date   = each.value.compatibility_date
   compatibility_flags  = each.value.compatibility_flags
   containers           = each.value.containers
+  deploy               = each.value.deploy
   exports              = each.value.exports
+  include              = each.value.include
   limits               = each.value.limits
   main_module          = each.value.main_module
   migrations           = each.value.migrations

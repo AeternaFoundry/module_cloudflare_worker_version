@@ -12,7 +12,9 @@ Optional:
     - compatibility_date
     - compatibility_flags
     - containers
+    - deploy
     - exports
+    - include
     - limits
     - main_module
     - migrations
@@ -31,6 +33,7 @@ EOT
     }))
     assets = optional(object({
       config = optional(object({
+        base_path          = optional(string)
         html_handling      = optional(string)
         not_found_handling = optional(string)
         run_worker_first   = optional(any)
@@ -89,6 +92,7 @@ EOT
         period             = number
       }))
       store_id      = optional(string)
+      stream        = optional(string)
       text          = optional(string)
       tunnel_id     = optional(string)
       type          = string
@@ -105,6 +109,7 @@ EOT
     containers = optional(set(object({
       class_name = string
     })))
+    deploy = optional(bool)
     exports = optional(map(object({
       cache = optional(object({
         enabled = bool
@@ -116,6 +121,7 @@ EOT
       transferred_to = optional(string)
       type           = string
     })))
+    include = optional(string)
     limits = optional(object({
       cpu_ms      = optional(number)
       subrequests = optional(number)

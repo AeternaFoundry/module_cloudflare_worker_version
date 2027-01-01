@@ -14,6 +14,14 @@ output "worker_versions_assets" {
   description = "Map of assets values across all worker_versions, keyed the same as var.worker_versions except keys with no assets are omitted"
   value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.assets if v.assets != null && length(v.assets) > 0 }
 }
+output "worker_versions_author_email" {
+  description = "Map of author_email values across all worker_versions, keyed the same as var.worker_versions except keys with no author_email are omitted"
+  value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.author_email if v.author_email != null && length(v.author_email) > 0 }
+}
+output "worker_versions_author_id" {
+  description = "Map of author_id values across all worker_versions, keyed the same as var.worker_versions except keys with no author_id are omitted"
+  value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.author_id if v.author_id != null && length(v.author_id) > 0 }
+}
 output "worker_versions_bindings" {
   description = "Map of bindings values across all worker_versions, keyed the same as var.worker_versions except keys with no bindings are omitted"
   value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.bindings if v.bindings != null && length(v.bindings) > 0 }
@@ -38,9 +46,21 @@ output "worker_versions_created_on" {
   description = "Map of created_on values across all worker_versions, keyed the same as var.worker_versions except keys with no created_on are omitted"
   value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.created_on if v.created_on != null && length(v.created_on) > 0 }
 }
+output "worker_versions_deploy" {
+  description = "Map of deploy values across all worker_versions, keyed the same as var.worker_versions except keys with no deploy are omitted"
+  value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.deploy if v.deploy != null }
+}
 output "worker_versions_exports" {
   description = "Map of exports values across all worker_versions, keyed the same as var.worker_versions except keys with no exports are omitted"
   value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.exports if v.exports != null && length(v.exports) > 0 }
+}
+output "worker_versions_exports_reconciliation" {
+  description = "Map of exports_reconciliation values across all worker_versions, keyed the same as var.worker_versions except keys with no exports_reconciliation are omitted"
+  value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.exports_reconciliation if v.exports_reconciliation != null && length(v.exports_reconciliation) > 0 }
+}
+output "worker_versions_include" {
+  description = "Map of include values across all worker_versions, keyed the same as var.worker_versions except keys with no include are omitted"
+  value       = { for k, v in cloudflare_worker_version.worker_versions : k => v.include if v.include != null && length(v.include) > 0 }
 }
 output "worker_versions_limits" {
   description = "Map of limits values across all worker_versions, keyed the same as var.worker_versions except keys with no limits are omitted"
